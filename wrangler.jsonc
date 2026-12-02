@@ -1,6 +1,6 @@
 {
   "name": "kana-sh",
-  "compatibility_date": "2026-11-27",
+  "compatibility_date": "2026-11-30",
   "preview_urls": true,
   // Read-only MCP server (/mcp) and A2A agent (/a2a); every other path is served as a static asset.
   "main": "themes/kana-hugo-theme/workers/agents.mjs",
