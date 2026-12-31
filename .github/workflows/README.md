@@ -40,10 +40,13 @@ grouped into one PR).
 
 ### `link-check.yml` — Check for Broken Links
 - **Triggers:** manual dispatch.
-- **Does:** builds the site, runs `lychee` (configured by `lychee.toml`)
+- **Does:** builds the site, runs `scripts/check-links.mjs` (Linkinator)
   against the rendered HTML in `./public`, uploads the report as a
-  workflow artifact, and — only if lychee found a broken link — opens or
-  comments on the `broken-links` issue with the report.
+  workflow artifact, and — only if it found a broken link (exit code 1) —
+  opens or comments on the `broken-links` issue with the report. Any other
+  failure fails the workflow. Links to leave alone go in
+  `scripts/check-links.config.mjs`, and `make check-links` does the same
+  check locally.
 - **Permissions:** needs `issues: write` (not just the default
   `contents: read`) for the create/comment step.
 

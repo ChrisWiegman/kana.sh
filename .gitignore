@@ -26,6 +26,5 @@ node_modules
 # AI Settings and files
 .claude/
 
-# Lychee cache
-.lycheecache
-lychee-report.md
+# Link check report
+link-report.md

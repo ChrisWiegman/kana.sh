@@ -12,8 +12,7 @@ clean:
 		.env.* \
 		node_modules \
 		.claude \
-		lychee-report.md \
-		.lycheecache
+		link-report.md
 
 .PHONY: start
 start: install
@@ -39,10 +38,8 @@ hooks:
 
 .PHONY: check-links
 check-links: install
-	rm -f lychee-report.md
-	@command -v lychee >/dev/null 2>&1 || { echo "lychee not found. Install it with: brew install lychee"; exit 1; }
-	hugo --gc --minify
-	@lychee -vv --root-dir '$(CURDIR)/public' --format markdown --output lychee-report.md './public/**/*.html';
+	hugo --gc --minify --quiet
+	@npm run --silent check-links || [ $$? -eq 1 ]
 
 .PHONY: install
 install:

@@ -21,7 +21,6 @@ on:
             - ".gitignore"
             - ".gitmodules"
             - ".githooks/**"
-            - "lychee.toml"
     workflow_dispatch: {}
     workflow_call:
         inputs:

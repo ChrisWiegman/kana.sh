@@ -7,15 +7,25 @@
   },
   "homepage": "https://kana.sh",
   "devDependencies": {
+    "linkinator": "^8.1.0",
     "sass-embedded": "^1.108.2",
     "wrangler": "^4.170.0"
   },
   "overrides": {
-    "ws": "^8.23.1"
+    "ws": "^8.23.4",
+    "linkinator": {
+      "glob": "^15.0.20"
+    }
   },
   "allowScripts": {
     "esbuild": true,
     "fsevents": true,
     "workerd": true
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "check-links": "node scripts/check-links.mjs"
   }
 }
